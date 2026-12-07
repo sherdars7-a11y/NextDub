@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>NextDub — Demand Hindi Dubbing</title>
+<style>
+:root{--bg:#0d0d11;--panel:#17171e;--panel2:#20202a;--text:#f5f4f7;--muted:#a5a3ae;--line:#30303b;--red:#ff4d5e;--red2:#ff7a59;--green:#72d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#0d0d11ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1.2px}.brand span{color:var(--red)}
+.navlinks{display:flex;gap:24px;color:var(--muted);font-weight:650}.navlinks a:hover{color:white}
+.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--red);color:white;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.08)}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:white}.btn.small{padding:8px 12px;font-size:13px}
+.hero{padding:66px 0 48px;background:radial-gradient(ellipse at 78% 10%,#63212c55,transparent 42%),linear-gradient(180deg,#151219,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:center}
+.eyebrow{color:#ff8b91;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:900}
+h1{font-size:clamp(40px,6vw,70px);line-height:1.02;letter-spacing:-2.8px;margin:15px 0 18px;max-width:720px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:18px;color:#c2bfca;max-width:650px;margin:0 0 25px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;color:var(--muted);font-size:13px}
+.callout{background:#1b171e;border:1px solid #4a2932;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0005}
+.callout .big{font-size:44px;font-weight:900;letter-spacing:-2px;color:var(--red)}
+.callout h3{font-size:19px;margin:2px 0 8px}.callout p{color:var(--muted);margin:0}
+section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+h2{font-size:27px;letter-spacing:-.8px;margin:0}.sub{color:var(--muted);margin:5px 0 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.field{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:white;outline:none;min-width:0}
+.toolbar .field:first-child{flex:1;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.poster{height:205px;background:linear-gradient(135deg,#34303d,#17171e);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}.poster .placeholder{font-size:52px;font-weight:900;color:#ffffff22}
+.tag{position:absolute;top:11px;left:11px;background:#0b0b0dcc;border:1px solid #ffffff24;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800}
+.card-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:17px;margin:0 0 4px}.meta{color:var(--muted);font-size:12px}
+.progress{height:6px;background:#33333e;border-radius:99px;margin:14px 0 7px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:99px}
+.countline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.card .btn{width:100%;margin-top:14px}
+.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.step b{color:var(--red);font-size:13px}.step h3{margin:8px 0 5px}.step p{color:var(--muted);margin:0}
+.form-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;background:linear-gradient(135deg,#21161d,#17171e);border:1px solid #49303a;border-radius:18px;padding:27px}
+.form-panel p{color:var(--muted)}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form .full{grid-column:1/-1}textarea.field{min-height:90px;resize:vertical}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;margin-top:30px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#24242d;border:1px solid var(--line);padding:12px 18px;border-radius:10px;display:none;z-index:10;box-shadow:0 10px 30px #0008}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.hero-grid{grid-template-columns:1fr .65fr}}
+@media(max-width:650px){.wrap{width:min(100% - 26px,560px)}.nav{height:62px}.navlinks{display:none}.hero{padding:48px 0 30px}.hero-grid{grid-template-columns:1fr}.callout{max-width:360px}h1{letter-spacing:-1.8px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.poster{height:170px}.card-body{padding:11px}.card h3{font-size:15px}.how{grid-template-columns:1fr}.form-panel{grid-template-columns:1fr;padding:19px}form{grid-template-columns:1fr}form .full{grid-column:auto}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.poster{height:145px}.hero-actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">Next<span>Dub</span></a>
+  <nav class="navlinks"><a href="#petitions">Petitions</a><a href="#how">How it works</a><a href="#request">Request a title</a></nav>
+  <a class="btn small" href="#petitions">Sign a Petition</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Your voice can bring the next Hindi dub</div>
+    <h1>Love the story.<br><em>Demand it in Hindi.</em></h1>
+    <p class="lead">NextDub is a community petition platform for movies and series you want to watch in Hindi. Sign a petition, show the demand, and help make Hindi dubbing harder to ignore.</p>
+    <div class="hero-actions"><a class="btn" href="#petitions">Explore petitions <span>→</span></a><a class="btn secondary" href="#request">Request a title</a></div>
+    <div class="hero-note">Petitions show audience interest — they do not guarantee a platform will produce a dub.</div>
+  </div>
+  <aside class="callout"><div class="big"> आवाज़ उठाओ </div><h3>One signature adds to the demand.</h3><p>Find a title. Sign its petition. Share it with other Hindi-speaking fans.</p></aside>
+</div></section>
+
+<section id="petitions"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Community petitions</div><h2>Titles fans want in Hindi</h2><p class="sub">Support a title or search for the one you want dubbed.</p></div><span class="meta" id="connection">Demo preview</span></div>
+  <div class="toolbar"><input class="field" id="search" placeholder="Search movies or series…"><select class="field" id="type"><option value="all">All titles</option><option>Movie</option><option>Series</option><option>Anime</option></select><select class="field" id="sort"><option value="popular">Most signatures</option><option value="new">Recently added</option></select></div>
+  <div class="grid" id="titles"></div>
+</div></section>
+
+<section id="how"><div class="wrap"><div class="section-head"><div><div class="eyebrow">How NextDub works</div><h2>From fan demand to a clear signal</h2></div></div>
+  <div class="how">
+    <article class="step"><b>01 / FIND</b><h3>Choose a title</h3><p>Browse the community list and find a movie, series, or anime you want in Hindi.</p></article>
+    <article class="step"><b>02 / SIGN</b><h3>Add your support</h3><p>Sign its petition to help show how many viewers are interested in a Hindi dub.</p></article>
+    <article class="step"><b>03 / SHARE</b><h3>Spread the demand</h3><p>Share the petition. More genuine supporters make the audience signal stronger.</p></article>
+  </div>
+</div></section>
+
+<section id="request"><div class="wrap"><div class="form-panel">
+  <div><div class="eyebrow">Can't find your title?</div><h2>Start a new petition</h2><p>Suggest a movie or series that you want officially dubbed in Hindi. Requests may be reviewed before appearing publicly.</p><p class="notice">Please check the title list first. Do not submit private or personal information.</p></div>
+  <form id="requestForm">
+    <input class="field" name="title" placeholder="Movie / series title" required>
+    <select class="field" name="kind" required><option value="">Content type</option><option>Movie</option><option>Series</option><option>Anime</option></select>
+    <input class="field" name="year" placeholder="Release year (optional)" inputmode="numeric">
+    <input class="field" name="platform" placeholder="Where is it streaming? (optional)">
+    <input class="field full" name="link" placeholder="Official title / platform link (optional)">
+    <textarea class="field full" name="reason" placeholder="Why should it be dubbed in Hindi? (optional)"></textarea>
+    <button class="btn full" type="submit">Submit title request</button>
+  </form>
+</div></div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> NextDub. A fan-powered Hindi dubbing demand platform. <span style="float:right">Independent community project · Not affiliated with OTT platforms</span></div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ylrtylzmwuziofyswuog.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_D05ebH-9Mn5-RXVJox7UUA_AJ1F8hv8";
+let supabaseClient = null;
+try { if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); } catch(e) {}
+const demoTitles = [
+ {id:"demo1",title:"The Last of Us",kind:"Series",year:"2023",platform:"HBO / Max",signatures:1284,poster:"",status:"Community request"},
+ {id:"demo2",title:"Interstellar",kind:"Movie",year:"2014",platform:"Various",signatures:963,poster:"",status:"Community request"},
+ {id:"demo3",title:"The Boys",kind:"Series",year:"2019",platform:"Prime Video",signatures:842,poster:"",status:"Community request"},
+ {id:"demo4",title:"Your Name",kind:"Anime",year:"2016",platform:"Various",signatures:617,poster:"",status:"Community request"}
+];
+let titles = demoTitles.slice();
+const $ = id => document.getElementById(id);
+function toast(msg){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.style.display="none",3200)}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("search").value.toLowerCase(), kind=$("type").value, sort=$("sort").value;
+ let list=titles.filter(t=>(t.title||"").toLowerCase().includes(q)&&(kind==="all"||t.kind===kind));
+ list.sort((a,b)=>sort==="new"?String(b.created_at||"").localeCompare(String(a.created_at||"")):(Number(b.signatures||b.votes||0)-Number(a.signatures||a.votes||0)));
+ const max=Math.max(1,...list.map(t=>Number(t.signatures||t.votes||0)));
+ $("titles").innerHTML=list.length?list.map(t=>{
+  const n=Number(t.signatures||t.votes||0), pct=Math.min(100,n/max*100);
+  const art=t.poster?`<img src="${escapeHTML(t.poster)}" alt="${escapeHTML(t.title)} poster" onerror="this.remove()">`:`<div class="placeholder">${escapeHTML((t.title||"?").slice(0,1).toUpperCase())}</div>`;
+  return `<article class="card"><div class="poster">${art}<span class="tag">${escapeHTML(t.kind||"Title")}</span></div><div class="card-body"><h3>${escapeHTML(t.title)}</h3><div class="meta">${escapeHTML(t.year||"")} ${t.platform?"· "+escapeHTML(t.platform):""}</div><div class="progress"><span style="width:${pct}%"></span></div><div class="countline"><b>${n.toLocaleString()} signatures</b><span>Hindi dub wanted</span></div><button class="btn" onclick="signPetition('${escapeHTML(t.id)}')">Sign petition</button></div></article>`;
+ }).join(""):`<div class="empty">No titles found. Submit a request to start a petition.</div>`;
+}
+async function loadTitles(){
+ if(!supabaseClient){$("connection").textContent="Demo preview";render();return}
+ try{
+  const {data,error}=await supabaseClient.from("titles").select("*").order("votes",{ascending:false});
+  if(error) throw error;
+  if(data&&data.length){titles=data.map(x=>({...x,signatures:x.signatures??x.votes??0}));$("connection").textContent="Connected to Supabase";}else{$("connection").textContent="Connected · sample preview";titles=demoTitles.slice();}
+ }catch(e){console.warn("Supabase read unavailable:",e.message);$("connection").textContent="Demo preview · database setup needed";titles=demoTitles.slice();}
+ render();
+}
+async function signPetition(id){
+ const title=titles.find(t=>String(t.id)===String(id)); if(!title)return;
+ if(!supabaseClient||String(id).startsWith("demo")){toast("Demo mode: connect and configure the database to record real signatures.");return}
+ // Existing schema compatibility: the original setup uses cast_title_vote(title_id).
+ try{
+  const {error}=await supabaseClient.rpc("cast_title_vote",{p_title_id:id});
+  if(error)throw error;
+  toast("Your support has been recorded. Thank you!");
+  await loadTitles();
+ }catch(e){console.error(e);toast("Could not record signature. Check the Supabase table, RPC and RLS setup.");}
+}
+window.signPetition=signPetition;
+$("requestForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const payload={title:String(f.get("title")).trim(),kind:String(f.get("kind")),year:String(f.get("year")||"").trim(),platform:String(f.get("platform")||"").trim(),link:String(f.get("link")||"").trim(),reason:String(f.get("reason")||"").trim()};
+ if(!payload.title)return;
+ if(!supabaseClient){toast("Demo mode: request not saved. Configure Supabase to accept live requests.");return}
+ try{
+  // The supplied starter schema may not include all request fields. A failed insert is reported, never silently faked.
+  const {error}=await supabaseClient.from("titles").insert({title:payload.title,kind:payload.kind,year:payload.year||null,platform:payload.platform||null,poster:null,votes:0});
+  if(error)throw error;
+  e.target.reset();toast("Request submitted. Thanks for helping build demand!");await loadTitles();
+ }catch(err){console.error(err);toast("Request was not saved. Check the titles table columns and RLS insert policy.");}
+});
+["search","type","sort"].forEach(id=>$(id).addEventListener("input",render));
+$("year").textContent=new Date().getFullYear();
+loadTitles();
+</script>
+</body></html>
